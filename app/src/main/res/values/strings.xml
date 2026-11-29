@@ -1,0 +1,7 @@
+<resources>
+    <string name="position_format">%1$s  /  %2$s</string>
+    <string name="export_progress">書き出し中  %1$d%%  ・タップして中止</string>
+    <string name="video_info">%1$d × %2$d  ・ %3$s\n書き出す範囲  %4$s → %5$s</string>
+    <string name="thumbnail_loading">%1$s\n場面を取得中…</string>
+    <string name="thumbnail_result">%1$s\n%2$s</string>
+</resources>

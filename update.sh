@@ -17,5 +17,9 @@ git add .
 if ! git diff --cached --quiet; then
     git commit -m "${1:-Update 簡単動画編集}"
 fi
+git fetch "$remote"
+if git show-ref --verify --quiet "refs/remotes/$remote/main"; then
+    git merge --no-edit --allow-unrelated-histories "$remote/main"
+fi
 git push -u "$remote" HEAD:main
 

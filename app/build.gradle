@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.ab25cq.douga'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.ab25cq.douga'
+        minSdk 36
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('DOUGA_KEYSTORE') ?: "${System.getProperty('user.home')}/my-release-key.jks")
+            storePassword System.getenv('DOUGA_STORE_PASSWORD')
+            keyAlias System.getenv('DOUGA_KEY_ALIAS') ?: 'my-key-alias'
+            keyPassword System.getenv('DOUGA_KEY_PASSWORD') ?: System.getenv('DOUGA_STORE_PASSWORD')
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.release; minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies { implementation "com.android.billingclient:billing:9.1.0" }
