@@ -41,7 +41,17 @@ public final class Project {
         JSONArray a=j.getJSONArray("layers");for(int i=0;i<a.length();i++)p.layers.add(Layer.fromJson(a.getJSONObject(i)));return p;
     }
     public Project copy(){try{return parse(json().toString());}catch(Exception e){throw new IllegalStateException(e);}}
-    public float aspect(){return ((sourceRotation+rotation)%180==0)?(float)width/height:(float)height/width;}
+    public int displayWidth(){return (sourceRotation+rotation)%180==0?width:height;}
+    public int displayHeight(){return (sourceRotation+rotation)%180==0?height:width;}
+    public float aspect(){return (float)displayWidth()/displayHeight();}
+    public void setLayerPosition(Layer layer,float horizontalPx,float verticalPx){
+        if(!Float.isFinite(horizontalPx)||!Float.isFinite(verticalPx)||horizontalPx<0||verticalPx<0||horizontalPx>displayWidth()||verticalPx>displayHeight())
+            throw new IllegalArgumentException("横は0〜"+displayWidth()+"、縦は0〜"+displayHeight()+" pxで入力してください。");
+        float x=horizontalPx/displayWidth(),y=verticalPx/displayHeight();
+        if(!layer.kind.equals("text")&&(x+layer.w>1.000001f||y+layer.h>1.000001f))
+            throw new IllegalArgumentException("隠す範囲が画面からはみ出します。位置を内側にするか、設定で幅・高さを小さくしてください。");
+        layer.x=x;layer.y=y;
+    }
     public static String time(long ms){return String.format(Locale.US,"%02d:%02d.%03d",ms/60000,(ms/1000)%60,ms%1000);}
     public static long parseTime(String s) {
         String[] a=s.trim().split(":",-1);if(a.length<1||a.length>3)throw new IllegalArgumentException();
